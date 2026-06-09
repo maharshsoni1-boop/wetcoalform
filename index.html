@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Wetcoal — Septic Tank Field Assessment Form</title>
+  <meta name="description" content="Professional septic tank field assessment form by Wetcoal. Estimate tank capacity, record sludge composition, and book your assessment.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Root App Layout -->
+  <div class="page-container">
+    
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-content">
+        <div class="logo-area">
+          <span class="logo-text">Wetcoal</span>
+          <span class="logo-tagline">Septic Tank Assessment Form</span>
+        </div>
+        <div class="brand-tagline">Turning Waste Into Value</div>
+      </div>
+      <div class="header-divider"></div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-icon">
+        <i class="fa-solid fa-leaf"></i>
+      </div>
+      <div class="hero-content">
+        <h1>Book Your Septic Tank Assessment</h1>
+        <p>Fill in the details below and our team will contact you within 24 hours to schedule your visit.</p>
+      </div>
+    </section>
+
+    <!-- ASSESSMENT FORM -->
+    <main class="form-container">
+      <form id="assessment-form" action="https://formspree.io/f/xbdeyger" method="POST" enctype="multipart/form-data" novalidate>
+        
+        <!-- SECTION 1: Your Details -->
+        <section class="form-section" id="section-details">
+          <h2 class="section-heading">Your Details</h2>
+          
+          <div class="form-grid">
+            <!-- Company Name -->
+            <div class="form-group col-span-2">
+              <label for="company_name" class="form-label">Company Name <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <input type="text" id="company_name" name="Company Name" class="form-input" placeholder="Enter your company name" required>
+                <i class="fa-solid fa-building input-icon"></i>
+              </div>
+              <span class="error-message" id="error-company_name">Company name is required.</span>
+            </div>
+
+            <!-- Full Name -->
+            <div class="form-group col-span-2">
+              <label for="full_name" class="form-label">Full Name <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <input type="text" id="full_name" name="Full Name" class="form-input" placeholder="Enter your full name" required>
+                <i class="fa-solid fa-user input-icon"></i>
+              </div>
+              <span class="error-message" id="error-full_name">Full name is required.</span>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="form-group col-span-2">
+              <label for="phone_number" class="form-label">Phone Number <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <input type="tel" id="phone_number" name="Phone Number" class="form-input" placeholder="10-digit mobile number" required>
+                <i class="fa-solid fa-phone input-icon"></i>
+              </div>
+              <span class="error-message" id="error-phone_number">Please enter a valid 10-digit mobile number.</span>
+            </div>
+
+            <!-- Pincode -->
+            <div class="form-group col-span-2">
+              <label for="pincode" class="form-label">Pincode <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <input type="number" id="pincode" name="Pincode" class="form-input" placeholder="e.g. 380015" required>
+                <i class="fa-solid fa-map-pin input-icon"></i>
+              </div>
+              <span class="error-message" id="error-pincode">Pincode must be exactly 6 digits.</span>
+            </div>
+
+            <!-- Town / Village -->
+            <div class="form-group col-span-2">
+              <label for="town_village" class="form-label">Town / Village <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <input type="text" id="town_village" name="Town/Village" class="form-input" placeholder="e.g. Bopal" required>
+                <i class="fa-solid fa-house-chimney input-icon"></i>
+              </div>
+              <span class="error-message" id="error-town_village">Town/Village is required.</span>
+            </div>
+
+            <!-- City -->
+            <div class="form-group col-span-2">
+              <label for="city" class="form-label">City <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <input type="text" id="city" name="City" class="form-input" placeholder="e.g. Ahmedabad" required>
+                <i class="fa-solid fa-city input-icon"></i>
+              </div>
+              <span class="error-message" id="error-city">City is required.</span>
+            </div>
+
+            <!-- Full Address -->
+            <div class="form-group col-span-4">
+              <label for="full_address" class="form-label">Full Address <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <textarea id="full_address" name="Address" class="form-textarea" rows="3" placeholder="House / flat number, street name, area, landmark" required></textarea>
+                <i class="fa-solid fa-location-dot input-icon" style="top: 15px; transform: none;"></i>
+              </div>
+              <span class="error-message" id="error-full_address">Full address is required.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: Septic Tank Information -->
+        <section class="form-section" id="section-tank">
+          <h2 class="section-heading">Septic Tank Information</h2>
+          
+          <div class="form-grid">
+            <!-- Tank Type Select -->
+            <div class="form-group col-span-2">
+              <label class="form-label">Tank Type <span class="required">*</span></label>
+              <div class="btn-group-toggle" id="tank-type-group">
+                <input type="radio" id="type-rectangular" name="Tank Type" value="Rectangular" class="hidden-radio" required>
+                <label for="type-rectangular" class="toggle-btn">
+                  <i class="fa-solid fa-cube"></i> Rectangular
+                </label>
+
+                <input type="radio" id="type-circular" name="Tank Type" value="Circular" class="hidden-radio" required>
+                <label for="type-circular" class="toggle-btn">
+                  <i class="fa-solid fa-circle-notch"></i> Circular
+                </label>
+              </div>
+              <span class="error-message" id="error-tank_type" style="margin-top: 8px;">Please select a tank type.</span>
+            </div>
+
+            <!-- Unit of Measurement -->
+            <div class="form-group col-span-2">
+              <label class="form-label">Unit of Measurement</label>
+              <div class="btn-group-toggle" id="unit-group">
+                <input type="radio" id="unit-ft" name="Unit" value="ft" class="hidden-radio" checked>
+                <label for="unit-ft" class="toggle-btn active-initial">
+                  Feet (ft)
+                </label>
+
+                <input type="radio" id="unit-m" name="Unit" value="m" class="hidden-radio">
+                <label for="unit-m" class="toggle-btn">
+                  Metres (m)
+                </label>
+              </div>
+            </div>
+
+            <!-- DYNAMIC DIMENSIONS AREA -->
+            <div class="col-span-4 dimensions-container fade-hide" id="rectangular-fields">
+              <h3 class="subsection-title">Rectangular Tank Dimensions</h3>
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="rect_length" class="form-label">Length (<span class="unit-label">ft</span>)</label>
+                  <div class="input-wrapper">
+                    <input type="number" id="rect_length" name="Rectangular Length" class="form-input dimension-input" placeholder="e.g. 6" step="any">
+                    <span class="input-suffix-text unit-label">ft</span>
+                  </div>
+                  <span class="error-message" id="error-rect_length">Enter a valid positive number.</span>
+                </div>
+                
+                <div class="form-group">
+                  <label for="rect_width" class="form-label">Width (<span class="unit-label">ft</span>)</label>
+                  <div class="input-wrapper">
+                    <input type="number" id="rect_width" name="Rectangular Width" class="form-input dimension-input" placeholder="e.g. 4" step="any">
+                    <span class="input-suffix-text unit-label">ft</span>
+                  </div>
+                  <span class="error-message" id="error-rect_width">Enter a valid positive number.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="rect_height" class="form-label">Height / Depth (<span class="unit-label">ft</span>)</label>
+                  <div class="input-wrapper">
+                    <input type="number" id="rect_height" name="Rectangular Height" class="form-input dimension-input" placeholder="e.g. 5" step="any">
+                    <span class="input-suffix-text unit-label">ft</span>
+                  </div>
+                  <span class="error-message" id="error-rect_height">Enter a valid positive number.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-span-4 dimensions-container fade-hide" id="circular-fields">
+              <h3 class="subsection-title">Circular Tank Dimensions</h3>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="circ_diameter" class="form-label">Diameter (<span class="unit-label">ft</span>)</label>
+                  <div class="input-wrapper">
+                    <input type="number" id="circ_diameter" name="Circular Diameter" class="form-input dimension-input" placeholder="e.g. 5" step="any">
+                    <span class="input-suffix-text unit-label">ft</span>
+                  </div>
+                  <span class="error-message" id="error-circ_diameter">Enter a valid positive number.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="circ_depth" class="form-label">Depth (<span class="unit-label">ft</span>)</label>
+                  <div class="input-wrapper">
+                    <input type="number" id="circ_depth" name="Circular Depth" class="form-input dimension-input" placeholder="e.g. 6" step="any">
+                    <span class="input-suffix-text unit-label">ft</span>
+                  </div>
+                  <span class="error-message" id="error-circ_depth">Enter a valid positive number.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Volume Auto-Calculation Info Box -->
+            <div class="col-span-4 capacity-box-wrapper fade-hide" id="capacity-box">
+              <div class="capacity-info-box">
+                <div class="capacity-icon">
+                  <i class="fa-solid fa-faucet-drip"></i>
+                </div>
+                <div class="capacity-details">
+                  <span class="capacity-title">Estimated Tank Capacity</span>
+                  <span class="capacity-value" id="calculated-volume">0 Litres</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fill Up Speed -->
+            <div class="form-group col-span-4" style="margin-top: 15px;">
+              <label class="form-label">How quickly does the tank fill up? <span class="required">*</span></label>
+              <div class="radio-vertical-list">
+                <div class="radio-card-option">
+                  <input type="radio" id="fill-1m" name="Fill Rate" value="Less than 1 month" class="hidden-radio" required>
+                  <label for="fill-1m" class="radio-card-label">
+                    <span class="radio-custom-circle"></span>
+                    <span class="radio-card-text">Less than 1 month</span>
+                  </label>
+                </div>
+
+                <div class="radio-card-option">
+                  <input type="radio" id="fill-2m" name="Fill Rate" value="1 to 2 months" class="hidden-radio" required>
+                  <label for="fill-2m" class="radio-card-label">
+                    <span class="radio-custom-circle"></span>
+                    <span class="radio-card-text">1 to 2 months</span>
+                  </label>
+                </div>
+
+                <div class="radio-card-option">
+                  <input type="radio" id="fill-3m" name="Fill Rate" value="2 to 3 months" class="hidden-radio" required>
+                  <label for="fill-3m" class="radio-card-label">
+                    <span class="radio-custom-circle"></span>
+                    <span class="radio-card-text">2 to 3 months</span>
+                  </label>
+                </div>
+
+                <div class="radio-card-option">
+                  <input type="radio" id="fill-6m" name="Fill Rate" value="3 to 6 months" class="hidden-radio" required>
+                  <label for="fill-6m" class="radio-card-label">
+                    <span class="radio-custom-circle"></span>
+                    <span class="radio-card-text">3 to 6 months</span>
+                  </label>
+                </div>
+
+                <div class="radio-card-option">
+                  <input type="radio" id="fill-6m-plus" name="Fill Rate" value="More than 6 months" class="hidden-radio" required>
+                  <label for="fill-6m-plus" class="radio-card-label">
+                    <span class="radio-custom-circle"></span>
+                    <span class="radio-card-text">More than 6 months</span>
+                  </label>
+                </div>
+              </div>
+              <span class="error-message" id="error-fill_speed" style="margin-top: 8px;">Please select one option.</span>
+            </div>
+
+            <!-- Existing Sewage/Sludge Management System -->
+            <div class="form-group col-span-4" style="margin-top: 15px;">
+              <label class="form-label">Existing Sewage/Sludge Management System <span class="required">*</span></label>
+              <div class="radio-vertical-list">
+                <div class="radio-card-option">
+                  <input type="radio" id="system-manual" name="Existing Management System" value="Manual cleaning" class="hidden-radio" required>
+                  <label for="system-manual" class="radio-card-label">
+                    <span class="radio-custom-circle"></span>
+                    <span class="radio-card-text">Manual cleaning</span>
+                  </label>
+                </div>
+
+                <div class="radio-card-option">
+                  <input type="radio" id="system-vendor" name="Existing Management System" value="Vendor pickup" class="hidden-radio" required>
+                  <label for="system-vendor" class="radio-card-label">
+                    <span class="radio-custom-circle"></span>
+                    <span class="radio-card-text">Vendor pickup</span>
+                  </label>
+                </div>
+
+                <div class="radio-card-option">
+                  <input type="radio" id="system-stp" name="Existing Management System" value="On-site STP" class="hidden-radio" required>
+                  <label for="system-stp" class="radio-card-label">
+                    <span class="radio-custom-circle"></span>
+                    <span class="radio-card-text">On-site STP</span>
+                  </label>
+                </div>
+
+                <div class="radio-card-option">
+                  <input type="radio" id="system-discharge" name="Existing Management System" value="Direct discharge" class="hidden-radio" required>
+                  <label for="system-discharge" class="radio-card-label">
+                    <span class="radio-custom-circle"></span>
+                    <span class="radio-card-text">Direct discharge</span>
+                  </label>
+                </div>
+              </div>
+              <span class="error-message" id="error-mgmt_system" style="margin-top: 8px;">Please select an existing management system.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: Sludge Composition -->
+        <section class="form-section" id="section-sludge">
+          <h2 class="section-heading">Sludge Composition</h2>
+          
+          <div class="form-grid">
+            <!-- Contaminants selection -->
+            <div class="form-group col-span-4">
+              <label class="form-label">Contaminants present in sludge (select all that apply)</label>
+              <p class="field-subtext">Choose any contaminants observed in the wastewater/tank.</p>
+              
+              <div class="checkbox-tag-group" id="contaminants-group">
+                <div class="tag-checkbox">
+                  <input type="checkbox" id="contam-plastic" name="Contaminant: Plastic" value="Plastic waste" class="hidden-checkbox">
+                  <label for="contam-plastic" class="tag-label">Plastic waste</label>
+                </div>
+
+                <div class="tag-checkbox">
+                  <input type="checkbox" id="contam-paper" name="Contaminant: Paper" value="Paper/Tissue" class="hidden-checkbox">
+                  <label for="contam-paper" class="tag-label">Paper or tissue waste</label>
+                </div>
+
+                <div class="tag-checkbox">
+                  <input type="checkbox" id="contam-oil" name="Contaminant: Oil" value="Oil/Grease" class="hidden-checkbox">
+                  <label for="contam-oil" class="tag-label">Oil or grease</label>
+                </div>
+
+                <div class="tag-checkbox">
+                  <input type="checkbox" id="contam-sand" name="Contaminant: Sand" value="Sand/Soil" class="hidden-checkbox">
+                  <label for="contam-sand" class="tag-label">Sand or soil</label>
+                </div>
+
+                <div class="tag-checkbox">
+                  <input type="checkbox" id="contam-chemical" name="Contaminant: Chemical" value="Chemicals" class="hidden-checkbox">
+                  <label for="contam-chemical" class="tag-label">Chemical or cleaning agents</label>
+                </div>
+
+                <div class="tag-checkbox">
+                  <input type="checkbox" id="contam-none" name="Contaminant: None" value="None" class="hidden-checkbox">
+                  <label for="contam-none" class="tag-label tag-label-none">None of the above</label>
+                </div>
+              </div>
+            </div>
+
+
+            <!-- Sludge Colour (if visible) -->
+            <div class="form-group col-span-4" style="margin-top: 15px;">
+              <label class="form-label">Sludge colour (if visible)</label>
+              
+              <div class="color-chips-group">
+                <!-- Black -->
+                <div class="color-chip-wrapper">
+                  <input type="radio" id="col-black" name="Sludge Colour" value="Black" class="hidden-radio">
+                  <label for="col-black" class="color-chip chip-black">
+                    <span class="chip-color-preview"></span>
+                    <span class="chip-name">Black</span>
+                  </label>
+                </div>
+
+                <!-- Dark Brown -->
+                <div class="color-chip-wrapper">
+                  <input type="radio" id="col-darkbrown" name="Sludge Colour" value="Dark brown" class="hidden-radio">
+                  <label for="col-darkbrown" class="color-chip chip-darkbrown">
+                    <span class="chip-color-preview"></span>
+                    <span class="chip-name">Dark Brown</span>
+                  </label>
+                </div>
+
+                <!-- Grey -->
+                <div class="color-chip-wrapper">
+                  <input type="radio" id="col-grey" name="Sludge Colour" value="Grey" class="hidden-radio">
+                  <label for="col-grey" class="color-chip chip-grey">
+                    <span class="chip-color-preview"></span>
+                    <span class="chip-name">Grey</span>
+                  </label>
+                </div>
+
+                <!-- Greenish Black -->
+                <div class="color-chip-wrapper">
+                  <input type="radio" id="col-greenishblack" name="Sludge Colour" value="Greenish black" class="hidden-radio">
+                  <label for="col-greenishblack" class="color-chip chip-greenishblack">
+                    <span class="chip-color-preview"></span>
+                    <span class="chip-name">Greenish Black</span>
+                  </label>
+                </div>
+
+                <!-- Not Visible / Unknown -->
+                <div class="color-chip-wrapper">
+                  <input type="radio" id="col-unknown" name="Sludge Colour" value="Not visible / unknown" class="hidden-radio" checked>
+                  <label for="col-unknown" class="color-chip chip-unknown">
+                    <span class="chip-color-preview"></span>
+                    <span class="chip-name">Unknown</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- SECTION 4: Submit Panel -->
+        <section class="submit-section">
+          <p class="reassurance-text">
+            <i class="fa-solid fa-circle-info"></i> Our team will review your submission and contact you within 24 hours.
+          </p>
+          <button type="submit" class="submit-btn" id="btn-submit">
+            <span class="btn-text">Submit Assessment</span>
+            <span class="btn-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> Submitting...</span>
+          </button>
+        </section>
+
+      </form>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <p>&copy; 2026 Wetcoal Pvt Ltd | Ahmedabad, India</p>
+    </footer>
+  </div>
+
+  <!-- SUCCESS MODAL OVERLAY -->
+  <div class="modal-overlay" id="success-modal">
+    <div class="modal-card">
+      <div class="success-icon-badge">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h2 class="modal-title">Assessment Submitted</h2>
+      
+      <div class="modal-message-box">
+        <p class="modal-message">
+          Thank you! We have received your assessment. Our team will reach out to you shortly on <strong id="success-phone" class="phone-highlight"></strong>.
+        </p>
+      </div>
+
+      <div class="ref-badge-container">
+        <span class="ref-label">Reference Number</span>
+        <span class="ref-value" id="success-ref-code">WC-XXXXXX</span>
+      </div>
+
+      <button type="button" class="modal-close-btn" id="btn-close-modal">Done</button>
+    </div>
+  </div>
+
+  <!-- Javascript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
